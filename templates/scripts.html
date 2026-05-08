@@ -1,0 +1,50 @@
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scripts.js"></script>
+    <script src="https://cdn.startbootstrap.com/sb-forms-latest.js"></script>
+
+<script>
+    // 1. Declaramos las variables fuera para que todas las funciones las vean
+    function filtrarDesdeNavbar() {
+        let selectorCategoria = document.getElementById("selector-categoria");
+        let palabraBuscar = document.getElementById("palabra-buscar");
+        
+        let texto = palabraBuscar.value.toUpperCase();
+        // Obtenemos el valor seleccionado (ej: "Helados de Crema" o "0")
+        let categoriaFiltro = selectorCategoria.value.toUpperCase(); 
+        
+        let tabla = document.getElementById("tabla");
+        let tr = tabla.getElementsByTagName("tr");
+
+        for (let i = 1; i < tr.length; i++) {
+            let tdNombre = tr[i].getElementsByTagName("td")[1]; // Columna Nombre
+            let tdCat = tr[i].getElementsByTagName("td")[2];    // Columna Categoría
+
+            if (tdNombre && tdCat) {
+                let txtNombre = (tdNombre.textContent || tdNombre.innerText).toUpperCase();
+                let txtCat = (tdCat.textContent || tdCat.innerText).toUpperCase();
+                
+                // CONDICIÓN 1: ¿El nombre coincide?
+                let coincideNombre = txtNombre.indexOf(texto) > -1;
+                
+                // CONDICIÓN 2: ¿La categoría coincide o seleccionó "Todas" (valor 0)?
+                let coincideCat = (selectorCategoria.value === "0") || (txtCat.includes(categoriaFiltro));
+
+                // Solo mostramos la fila si se cumplen las DOS condiciones
+                if (coincideNombre && coincideCat) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    }
+
+    // Funciones para los botones de la lupa
+    function buscarLogeado() {
+        filtrarDesdeNavbar(); 
+    }
+
+    function buscarNoLogeado() {
+        filtrarDesdeNavbar();
+    }
+</script>

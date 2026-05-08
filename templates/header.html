@@ -1,0 +1,24 @@
+<header class="masthead">
+    <div class="container px-4 px-lg-5 d-flex h-100 align-items-center justify-content-center">
+        <div class="text-center">
+            <h1 class="mx-auto my-0 text-uppercase" style="font-size: 4rem;">Gestión Escolar</h1>
+            <h2 class="text-white-50 mx-auto mt-2 mb-5">Eficiencia administrativa al servicio de la educación.</h2>
+            
+            <div class="d-grid gap-2 d-md-block">
+                <a class="btn btn-primary btn-lg mx-2" href="#info" style="background-color: #0fb980; border: none; border-radius: 25px; padding: 15px 30px;">
+                    <i class="fas fa-info-circle"></i> Saber más
+                </a>
+                
+                <?php if(!isset($_SESSION['usuario'])): ?>
+                    <a class="btn btn-primary btn-lg mx-2" href="login.php" style="background-color: #7d5fff; border: none; border-radius: 25px; padding: 15px 30px;">
+                        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                    </a>
+                <?php else: ?>
+                    <a class="btn btn-primary btn-lg mx-2" href="dashboard.php" style="background-color: #7d5fff; border: none; border-radius: 25px; padding: 15px 30px;">
+                        <i class="fas fa-columns"></i> Ir al Dashboard
+                    </a>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+</header>
